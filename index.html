@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crawfish House</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Crawfish House</h1>
+            <p>Fresh. Hot. Louisiana Style.</p>
+        </div>
+    </header>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <ul class="nav-links">
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#location">Location</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="about fade-in">
+        <h2>About Us</h2>
+        <div class="about-content">
+            <img src="images/restaurant-sign.jpg" alt="Crawfish House Exterior" class="about-img">
+            <p>
+                Crawfish House has been serving authentic Louisiana-style boiled seafood for over a decade. 
+                Our family-owned restaurant prides itself on fresh ingredients, bold flavors, and a welcoming atmosphere. 
+                Whether you're here for our famous crawfish, shrimp, snow crab, or a quick grocery stop for your favorite sauces and seasonings, 
+                we bring Louisiana to your plate.
+            </p>
+        </div>
+    </section>
+
+    <!-- MENU SECTION -->
+    <section id="menu" class="menu fade-in">
+        <h2>Our Menu</h2>
+        <p class="section-subtitle">Click an item to view it larger</p>
+
+        <div class="menu-content">
+
+            <div class="menu-item">
+                <img src="images/menu/boiled-crawfish-platter.jpg" alt="Boiled Crawfish Platter">
+                <p class="item-name">Boiled Crawfish Platter</p>
+                <p class="item-desc">Spicy Louisiana-style crawfish, served fresh and hot with traditional seasonings.</p>
+            </div>
+
+            <div class="menu-item">
+                <img src="images/menu/boiled-potatoes.jpg" alt="Boiled Potatoes">
+                <p class="item-name">Boiled Potatoes</p>
+                <p class="item-desc">Soft, seasoned potatoes boiled to perfection alongside our seafood.</p>
+            </div>
+
+            <div class="menu-item">
+                <img src="images/menu/corn-on-the-cob.jpg" alt="Corn on the Cob">
+                <p class="item-name">Corn on the Cob</p>
+                <p class="item-desc">Sweet corn, boiled and lightly seasoned for a perfect side dish.</p>
+            </div>
+
+            <div class="menu-item">
+                <img src="images/menu/snow-crab.jpg" alt="Snow Crab Legs">
+                <p class="item-name">Snow Crab Legs</p>
+                <p class="item-desc">Tender snow crab legs, perfectly seasoned and boiled for a rich taste.</p>
+            </div>
+
+            <div class="menu-item">
+                <img src="images/menu/shrimp-platter.jpg" alt="Shrimp Platter">
+                <p class="item-name">Shrimp Platter</p>
+                <p class="item-desc">Juicy boiled shrimp seasoned with Cajun spices and served hot.</p>
+            </div>
+
+            <div class="menu-item">
+                <img src="images/menu/seafood-platter.jpg" alt="Seafood Platter">
+                <p class="item-name">Seafood Platter</p>
+                <p class="item-desc">A selection of our freshest seafood boiled to perfection and served with seasonings.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- LIGHTBOX POPUP -->
+    <div id="lightbox" class="lightbox">
+        <span class="close">&times;</span>
+        <img class="lightbox-img" src="" alt="">
+        <p class="lightbox-caption"></p>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2025 Crawfish House. All rights reserved.</p>
+    </footer>
+
+    <!-- JS FOR LIGHTBOX & FADE-IN -->
+    <script>
+    // Lightbox
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.querySelector(".lightbox-img");
+    const lightboxCaption = document.querySelector(".lightbox-caption");
+    const closeBtn = document.querySelector(".close");
+
+    document.querySelectorAll(".menu-item img").forEach(img => {
+        img.addEventListener("click", () => {
+            lightbox.style.display = "flex";
+            lightboxImg.src = img.src;
+            lightboxCaption.textContent = img.alt;
+        });
+    });
+
+    closeBtn.addEventListener("click", () => {
+        lightbox.style.display = "none";
+    });
+
+    lightbox.addEventListener("click", (e) => {
+        if(e.target === lightbox) {
+            lightbox.style.display = "none";
+        }
+    });
+
+    // Fade-in on scroll
+    const faders = document.querySelectorAll('.fade-in');
+    const appearOptions = { threshold: 0.2, rootMargin: "0px 0px -50px 0px" };
+
+    const appearOnScroll = new IntersectionObserver(function(entries, observer){
+        entries.forEach(entry => {
+            if(entry.isIntersecting){
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, appearOptions);
+
+    faders.forEach(fader => { appearOnScroll.observe(fader); });
+    </script>
+
+</body>
+</html>
